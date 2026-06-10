@@ -1,7 +1,6 @@
 /**
  * @param {T[]} array - an array of elements of type T
  * @returns {T} the first element of the array
- *
  * @example
  * getFirst([1,2,3]); // 1
  * @example
@@ -10,7 +9,7 @@
  * getFirst([true,false,true]); // true
  */
 export function getFirst(array) {
-  // TODO
+  return array[0]
 }
 
 /**
@@ -25,7 +24,7 @@ export function getFirst(array) {
  * getLast([true,false,true]); // true
  */
 export function getLast(array) {
-  // TODO
+  return array [array.length -1]
 }
 
 /**
@@ -41,8 +40,14 @@ export function getLast(array) {
  * @example
  * getFirstLast([42]); // [42]
  */
-export function getFirstLast(array) {
-  // TODO
+ export function getFirstLast(array) {
+  if (array.length === 0) {
+    return [];
+  } else if (array.length === 1) {
+    return array;
+  } else {
+    return [array[0], array[array.length - 1]];
+  }
 }
 
 /**
@@ -59,7 +64,13 @@ export function getFirstLast(array) {
  * sharesFirstLetter("cat", "dog"); // false
  */
 export function sharesFirstLetter(str1, str2) {
-  // TODO
+  if(str1.length===0 || str2.length===0) {
+    return false;
+  }else if (str1.charAt(0)=== str2.charAt(0)){
+    return true;
+  }else {
+    return false;
+  }
 }
 
 /**
@@ -74,8 +85,15 @@ export function sharesFirstLetter(str1, str2) {
  * quintuple([]); // []
  */
 export function quintuple(numbers) {
-  // TODO
+  if(numbers.length == 0) {
+    return numbers;
+  }
+  for (let i=0;i<numbers.length; i++){
+    numbers[i] = numbers[i] * 5;
+  }
+  return numbers;
 }
+
 
 /**
  * There is a general rule for making nouns plural in English:
@@ -95,7 +113,16 @@ export function quintuple(numbers) {
  * pluralize([]); // []
  */
 export function pluralize(words) {
-  // TODO
+
+  let result = [];
+  for (let i=0;i<words.length;i++) {
+    if (words[i].endsWith("s")){
+      result.push(words[i]+ "es");
+    }else {
+      result.push(words[i]+"s");
+    }
+  }
+  return result 
 }
 
 /**
@@ -112,7 +139,13 @@ export function pluralize(words) {
  * countAttendance([]); // 0
  */
 export function countAttendance(attendance) {
-  // TODO
+  let count = 0 
+  for (let i=0;i<attendance.length; i++){
+    if (attendance[i]=== true){
+      count++;
+    }
+  }
+  return count ; 
 }
 
 /**
@@ -128,7 +161,16 @@ export function countAttendance(attendance) {
  * getLongestWord(["a", "ab", "abc"]); // "abc"
  */
 export function getLongestWord(sentence) {
-  // TODO
+  if (sentence.length === 0) {
+    return null;
+  }
+  let longest = sentence[0];
+  for (let i = 1; i < sentence.length; i++) {
+    if (sentence[i].length > longest.length) {
+      longest = sentence[i];
+    }
+  }
+  return longest;
 }
 
 /**
@@ -145,7 +187,12 @@ export function getLongestWord(sentence) {
  * findSong([], "Midnight Drive"); // -1
  */
 export function findSong(playlist, song) {
-  // TODO
+  for (let i = 0; i < playlist.length; i++) {
+    if (playlist[i] === song) {
+      return i;
+    }
+  }
+  return -1;
 }
 
 /**
@@ -162,5 +209,12 @@ export function findSong(playlist, song) {
  * findSpy([["tree","lamp"],["pigeon","guard"]]); // null
  */
 export function findSpy(map) {
-  // TODO
+  for (let i = 0; i < map.length; i++) {
+    for (let j = 0; j < map[i].length; j++) {
+      if (map[i][j] === "spy") {
+        return [i, j];
+      }
+    }
+  }
+  return null;
 }
